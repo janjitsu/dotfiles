@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Terminal=false
+Exec=/home/%USER%/apps/obsidian/obsidian.AppImage
+Name=Obsidian
+Categories=Office;
+Icon=/home/%USER%/apps/obsidian/obsidian.png
