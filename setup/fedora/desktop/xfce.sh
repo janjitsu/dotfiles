@@ -137,18 +137,18 @@ echo "→ Applying keybindings"
 cmd "<Super>Return" "ptyxis --new-window"
 cmd "<Super>d"      "rofi -show drun"
 cmd "<Super>e"      "thunar"
-cmd "<Super>s"      "snip"
+cmd "<Super>s"      "$HOME/.local/bin/snip"   # xfsettingsd PATH lacks ~/.local/bin, so use full paths
 cmd "<Super>r"      "xfce4-appfinder"     # full window like the dock button (default is the collapsed -c bar)
 cmd "<Super>b"      "rofi -show window"   # window switcher
 # Tiling (tile-thirds: columns on landscape monitors, rows on portrait ones)
-cmd "<Alt><Super>h"     "tile-thirds first"
-cmd "<Alt><Super>j"     "tile-thirds second"
-cmd "<Alt><Super>l"     "tile-thirds third"
-cmd "<Alt><Super>y"     "tile-thirds first2"
-cmd "<Alt><Super>o"     "tile-thirds last2"
-cmd "<Alt><Super>Left"  "tile-thirds half-a"
-cmd "<Alt><Super>Right" "tile-thirds half-b"
-cmd "<Alt><Super>Up"    "tile-thirds full"
+cmd "<Alt><Super>h"     "$HOME/.local/bin/tile-thirds first"
+cmd "<Alt><Super>n"     "$HOME/.local/bin/tile-thirds second"
+cmd "<Alt><Super>e"     "$HOME/.local/bin/tile-thirds third"
+cmd "<Alt><Super>i"     "$HOME/.local/bin/tile-thirds first2"
+cmd "<Alt><Super>o"     "$HOME/.local/bin/tile-thirds last2"
+cmd "<Alt><Super>Left"  "$HOME/.local/bin/tile-thirds half-a"
+cmd "<Alt><Super>Right" "$HOME/.local/bin/tile-thirds half-b"
+cmd "<Alt><Super>Up"    "$HOME/.local/bin/tile-thirds full"
 # Windows
 bind "<Super>q" close_window_key
 bind "<Super>f" maximize_window_key
@@ -162,13 +162,14 @@ bind "<Super>h" left_workspace_key
 bind "<Super>l" right_workspace_key
 xfconf-query -c xfce4-keyboard-shortcuts -r -p "/xfwm4/custom/<Super>u" 2>/dev/null || true
 xfconf-query -c xfce4-keyboard-shortcuts -r -p "/commands/custom/F13" 2>/dev/null || true
+for k in j l y; do xfconf-query -c xfce4-keyboard-shortcuts -r -p "/commands/custom/<Alt><Super>$k" 2>/dev/null || true; done  # old tiling keys
 bind "<Super>Home" workspace_1_key
 bind "<Super>End"  workspace_last_key
 # Move window
-bind "<Primary><Shift><Alt>Left"  move_window_left_workspace_key
-bind "<Primary><Shift><Alt>Right" move_window_right_workspace_key
-bind "<Primary><Shift><Alt>Up"    move_window_up_workspace_key
-bind "<Primary><Shift><Alt>Down"  move_window_down_workspace_key
+bind "<Primary><Super>Left" move_window_left_workspace_key
+bind "<Primary><Super>Right" move_window_right_workspace_key
+bind "<Primary><Super>Up" move_window_up_workspace_key
+bind "<Primary><Super>Down" move_window_down_workspace_key
 bind "<Super><Shift>Page_Up"      move_window_up_workspace_key
 bind "<Super><Shift>Page_Down"    move_window_down_workspace_key
 bind "<Super><Shift>Home"         move_window_workspace_1_key

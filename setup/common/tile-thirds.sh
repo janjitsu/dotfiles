@@ -19,9 +19,9 @@ KEYS_SCHEMA="$SCHEMA.custom-keybinding"
 # name | binding | argument
 BINDINGS=(
   "first-third|<Super><Alt>h|first"
-  "center-third|<Super><Alt>j|second"
-  "last-third|<Super><Alt>l|third"
-  "first-two-thirds|<Super><Alt>y|first2"
+  "center-third|<Super><Alt>n|second"
+  "last-third|<Super><Alt>e|third"
+  "first-two-thirds|<Super><Alt>i|first2"
   "last-two-thirds|<Super><Alt>o|last2"
   "left-half|<Super><Alt>Left|half-a"
   "right-half|<Super><Alt>Right|half-b"
