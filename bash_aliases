@@ -35,7 +35,7 @@ alias todo="google-chrome --app=https://todoist.com/app/filter/2240647440"
 #kubectl
 alias k="kubectl"
 alias z="source ~/.zshrc"
-alias aws="/usr/local/aws-cli/v2/current/bin/aws"
+alias aws="~/.local/bin/awscliv2"
 
 # aliases files
 for f in ~/dotfiles/aliases/*; do

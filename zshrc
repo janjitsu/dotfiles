@@ -73,7 +73,10 @@ ZSH_THEME="agnoster"
 # plugins=(git)
 
 source $ZSH/oh-my-zsh.sh
+source <(fzf --zsh)
 source ~/.shellrc
+
+setopt AUTO_CD
 
 
 
