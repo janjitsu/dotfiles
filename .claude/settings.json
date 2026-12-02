@@ -1,17 +1,47 @@
 {
-  "preferredNotifChannel":"terminal_bell",
+  "env": {
+    "VISUAL": "/usr/bin/nvim"
+  },
   "permissions": {
     "allow": [
       "Bash(npx jest *)",
-      "Bash(npm info *)"
+      "Bash(npm info *)",
+      "Read(~/jobs/brain/**)"
+    ],
+    "deny": [
+      "Read(~/.secrets/**)",
+      "Edit(~/.secrets/**)",
+      "Read(//**/.env)",
+      "Read(//**/.env.local)",
+      "Read(//**/.env.*.local)",
+      "Read(//**/.env.dev)",
+      "Read(//**/.env.hml)",
+      "Read(//**/.env.homol)",
+      "Read(//**/.env.stg)",
+      "Read(//**/.env.prd)",
+      "Read(//**/.env.prod)",
+      "Read(//**/.env.production)",
+      "Bash(*.secrets/*)",
+      "Bash(cat *.env*)",
+      "Bash(source *.env*)",
+      "Bash(. *.env*)",
+      "Bash(printenv*)",
+      "Bash(secenv set *)",
+      "Bash(*secenv run * --no-redact*)"
+    ],
+    "ask": [
+      "Bash(*secenv run * prd *)"
     ]
   },
   "model": "sonnet",
   "enabledPlugins": {
-    "atlassian@claude-plugins-official": true
+    "atlassian@claude-plugins-official": true,
+    "postman@claude-plugins-official": true
   },
   "tui": "fullscreen",
   "theme": "dark",
+  "editorMode": "vim",
+  "preferredNotifChannel": "terminal_bell",
   "mcpServers": {
     "atlassian-mcp-server": {
       "command": "/usr/bin/env",
