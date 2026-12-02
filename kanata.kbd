@@ -28,16 +28,16 @@
 ;; Each machine only has one of them, so the other entry never fires.
 ;; Key names are physical (QWERTY) positions; the OS layout is Colemak.
 (defsrc
-  spc ralt ro prtsc f1 c m h u j k
+  spc ralt ro prtsc f1 c m h u j k f
 )
 
 
 (deflayer default
-  @spc-ctrl @ret-shift ralt ralt mlft @c-lyr @m-lyr h u j k
+  @spc-ctrl @ret-shift ralt ralt mlft @c-lyr @m-lyr h u j k f
 )
 
-;; Arrows on the Colemak h / l / n / e keys (physical h / u / j / k)
+;; Arrows on the Colemak h / l / n / e keys (physical h / u / j / k), Enter on Colemak t (physical f)
 ;; PrtSc gives the real Print Screen here (in the default layer it is ralt)
 (deflayer nav
-  _ _ _ prtsc _ _ _ left up down rght
+  _ _ _ prtsc _ _ _ left up down rght ret
 )
